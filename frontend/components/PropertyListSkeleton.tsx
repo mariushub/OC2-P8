@@ -1,4 +1,4 @@
-// Grey placeholder cards shown while the properties are loading
+/** Grey placeholder cards shown while the properties are loading. */
 export default function PropertyListSkeleton() {
   return (
     <div role="status">

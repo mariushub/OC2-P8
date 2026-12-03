@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-// Client component: the burger button needs state (open / closed) and events
+/**
+ * Burger button and full-screen navigation menu for mobile and tablet.
+ * Client component: it needs state (open / closed) and events (click, Escape key).
+ */
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const openButtonRef = useRef<HTMLButtonElement>(null);
@@ -95,7 +98,7 @@ export default function MobileMenu() {
           <Link
             href="/ajouter-un-logement"
             onClick={() => setIsOpen(false)}
-            className="w-fit rounded-[10px] bg-main-red px-8 py-2 text-sm font-medium text-white hover:bg-dark-orange"
+            className="button-primary w-fit"
           >
             Ajouter un logement
           </Link>

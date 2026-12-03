@@ -2,7 +2,11 @@
 
 import { useEffect } from "react";
 
-// Shown instead of the page when something fails (e.g. the API is down)
+/**
+ * Shown instead of the page when something fails (e.g. the API is down).
+ * @param error - The thrown error, logged in the console
+ * @param retry - Renders the page again
+ */
 export default function Error({
   error,
   retry,
@@ -23,7 +27,7 @@ export default function Error({
       <button
         type="button"
         onClick={() => retry()}
-        className="rounded-[10px] bg-main-red px-8 py-2 text-sm font-medium text-white hover:bg-dark-orange"
+        className="button-primary"
       >
         Réessayer
       </button>

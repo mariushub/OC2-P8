@@ -19,7 +19,10 @@ const steps = [
   },
 ];
 
-// Static parts are prerendered, only the property list waits for the API
+/**
+ * Home page: introduction, hero picture, list of properties and "Comment ça marche ?".
+ * Static parts are prerendered, only the property list waits for the API.
+ */
 export default function Home() {
   return (
     <div className="flex flex-col gap-[51px] lg:gap-10">
@@ -46,7 +49,7 @@ export default function Home() {
         />
       </section>
 
-      <section aria-labelledby="logements-titre">
+      <section id="logements" aria-labelledby="logements-titre" className="scroll-mt-6">
         <h2 id="logements-titre" className="sr-only">
           Nos logements
         </h2>

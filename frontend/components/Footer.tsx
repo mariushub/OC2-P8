@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+/** Site footer with the Kasa logo and the copyright. */
 export default function Footer() {
   return (
     <footer className="flex items-center justify-between gap-4 border-t border-grey-light bg-white px-10 py-2">

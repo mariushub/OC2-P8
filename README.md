@@ -52,3 +52,11 @@ The front-end calls the API on http://localhost:3000 by default. To use another 
 | `npm run build` | Build the application for production |
 | `npm start`     | Serve the production build          |
 | `npm run lint`  | Run ESLint                          |
+| `npm test`      | Run the unit tests (Vitest) in watch mode |
+| `npm test -- --run` | Run the unit tests once          |
+
+## Unit tests
+
+Unit tests use [Vitest](https://vitest.dev/) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/). Test files sit next to the component they test (`components/Carousel.test.tsx`).
+
+> On Windows, run the tests from a path that starts with an uppercase drive letter (`C:\...`). A lowercase `c:\...` working directory makes Vitest load itself twice and fail with "Vitest failed to find the current suite".

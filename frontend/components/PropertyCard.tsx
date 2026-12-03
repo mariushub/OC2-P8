@@ -2,6 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Property } from "@/lib/types";
 
+/**
+ * Card of a property in a list: cover photo, title, location and price.
+ * The whole card links to the property page.
+ * @param property - Property to display
+ */
 export default function PropertyCard({ property }: { property: Property }) {
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-[10px] bg-white">
@@ -9,7 +14,7 @@ export default function PropertyCard({ property }: { property: Property }) {
         {property.cover && (
           <Image
             src={property.cover}
-            alt=""
+            alt={property.title}
             fill
             sizes="(min-width: 1024px) 355px, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
@@ -22,7 +27,7 @@ export default function PropertyCard({ property }: { property: Property }) {
           <h3 className="text-lg leading-[26px] font-medium">
             {/* The ::after pseudo-element stretches the link over the whole card */}
             <Link
-              href={`/logement/${property.id}`}
+              href={`/logement/${property.slug}`}
               className="after:absolute after:inset-0 after:rounded-[10px]"
             >
               {property.title}

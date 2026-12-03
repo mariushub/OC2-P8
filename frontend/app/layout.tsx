@@ -8,11 +8,16 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Kasa",
+  // Pages set their own title, e.g. "Appartement cosy" becomes "Appartement cosy | Kasa"
+  title: {
+    default: "Kasa",
+    template: "%s | Kasa",
+  },
   description:
     "Kasa, location d’appartements et de maisons entre particuliers partout en France.",
 };
 
+/** Layout shared by every page: header, main content and footer. */
 export default function RootLayout({
   children,
 }: {

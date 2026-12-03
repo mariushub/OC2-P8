@@ -1,7 +1,10 @@
 import { getProperties } from "@/lib/api";
 import PropertyCard from "@/components/PropertyCard";
 
-// Server component: fetches the properties on the server, no JavaScript sent for it
+/**
+ * Grid of every property card (1, 2 or 3 columns depending on the screen).
+ * Async server component: the properties are fetched on the server, no JavaScript is sent for it.
+ */
 export default async function PropertyList() {
   const properties = await getProperties();
 

@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import MobileMenu from "@/components/MobileMenu";
 
-// Server component: only the mobile menu needs state, so it is the only client part
+/**
+ * Site header: floating navigation card on desktop, logo and burger menu below 1024px.
+ * Server component: only the mobile menu needs state, so it is the only client part.
+ */
 export default function Header() {
   return (
     <header className="bg-white lg:mx-auto lg:mt-10 lg:w-[782px] lg:rounded-[10px] lg:px-[100px] lg:py-2 lg:shadow-[0_4px_4px_rgba(182,182,182,0.05)]">
@@ -21,7 +24,13 @@ export default function Header() {
         </div>
 
         <Link href="/">
-          <Image src="/logo.svg" alt="Kasa - Accueil" width={113} height={40} />
+          <Image
+            src="/logo.svg"
+            alt="Kasa - Accueil"
+            width={113}
+            height={40}
+            loading="eager"
+          />
         </Link>
 
         <div className="flex items-center gap-7">
@@ -57,6 +66,7 @@ export default function Header() {
             alt="Kasa - Accueil"
             width={46}
             height={53}
+            loading="eager"
           />
         </Link>
         <MobileMenu />
