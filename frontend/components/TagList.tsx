@@ -1,8 +1,16 @@
+/** Props of {@link TagList}. */
+export type TagListProps = {
+  /** Texts of the labels. */
+  items: string[];
+};
+
 /**
  * List of grey labels, used for the equipments and categories of a property.
- * @param items - Texts of the labels
+ *
+ * @example
+ * <TagList items={["Wi-fi", "Frigo", "Micro-Ondes"]} />
  */
-export default function TagList({ items }: { items: string[] }) {
+export default function TagList({ items }: TagListProps) {
   return (
     <ul className="flex flex-wrap gap-2">
       {items.map((item) => (

@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Host } from "@/lib/types";
 
-type HostCardProps = {
+/** Props of {@link HostCard}. */
+export type HostCardProps = {
   /** Owner of the property. */
   host: Host;
   /** Average rating of the property, out of 5. */
@@ -14,6 +15,9 @@ type HostCardProps = {
 /**
  * "Votre hôte" card of the property page: host photo, name, rating
  * and links to the messaging page.
+ *
+ * @example
+ * <HostCard host={property.host} rating={property.rating_avg} propertySlug={property.slug} />
  */
 export default function HostCard({ host, rating, propertySlug }: HostCardProps) {
   return (

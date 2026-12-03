@@ -21,6 +21,7 @@ function createProperty(id: string, title: string): Property {
   };
 }
 
+/** Two properties used by the tests. */
 const cosy = createProperty("c67ab8a7", "Appartement cosy");
 const loft = createProperty("1e181317", "Loft de Luxe");
 

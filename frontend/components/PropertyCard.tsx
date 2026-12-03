@@ -3,20 +3,23 @@ import Link from "next/link";
 import FavoriteButton from "@/components/FavoriteButton";
 import type { Property } from "@/lib/types";
 
-/**
- * Card of a property in a list: cover photo, favorite button, title, location and price.
- * The whole card links to the property page. Server component: only the heart button
- * is a client component.
- */
-export default function PropertyCard({
-  property,
-  isAboveTheFold = false,
-}: {
+/** Props of {@link PropertyCard}. */
+export type PropertyCardProps = {
   /** Property to display. */
   property: Property;
   /** Loads the photo immediately instead of lazily, for cards visible on arrival. */
   isAboveTheFold?: boolean;
-}) {
+};
+
+/**
+ * Card of a property in a list: cover photo, favorite button, title, location and price.
+ * The whole card links to the property page. Server component: only the heart button
+ * is a client component.
+ *
+ * @example
+ * <PropertyCard property={property} isAboveTheFold />
+ */
+export default function PropertyCard({ property, isAboveTheFold = false }: PropertyCardProps) {
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-[10px] bg-white">
       <div className="relative aspect-[355/376] bg-grey-light">

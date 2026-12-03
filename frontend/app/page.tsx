@@ -5,6 +5,7 @@ import PropertyList from "@/components/PropertyList";
 import PropertyListSkeleton from "@/components/PropertyListSkeleton";
 import heroImage from "@/public/images/hero.jpg";
 
+/** The three steps of the "Comment ça marche ?" section. */
 const steps = [
   {
     title: "Recherchez",
@@ -20,6 +21,7 @@ const steps = [
   },
 ];
 
+/** Canonical URL of the home page (title and description come from the root layout). */
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };

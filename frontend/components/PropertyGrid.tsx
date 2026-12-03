@@ -1,12 +1,20 @@
 import PropertyCard from "@/components/PropertyCard";
 import type { Property } from "@/lib/types";
 
+/** Props of {@link PropertyGrid}. */
+export type PropertyGridProps = {
+  /** Properties to display, in this order. */
+  properties: Property[];
+};
+
 /**
  * Grid of property cards: 1 column on mobile, 2 on tablet, 3 on desktop.
  * Used by the home page and the favorites page.
- * @param properties - Properties to display
+ *
+ * @example
+ * <PropertyGrid properties={properties} />
  */
-export default function PropertyGrid({ properties }: { properties: Property[] }) {
+export default function PropertyGrid({ properties }: PropertyGridProps) {
   return (
     <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {properties.map((property, index) => (

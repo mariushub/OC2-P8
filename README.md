@@ -8,10 +8,67 @@ Front-end redesign of Kasa, a holiday rental platform between individuals, built
 backend/    Express.js + SQLite API provided by Kasa (documented with OpenAPI)
 frontend/   Next.js application
   app/          routes, layouts and pages (App Router)
-  components/   reusable React components
-  lib/          helpers shared across the app (API calls, utilities)
-  public/       static files
+  components/   reusable React components (and their unit tests)
+  lib/          API service, types, structured data, site URL
+  public/       static files (logo, icons, images)
 ```
+
+## Architecture
+
+### Pages
+
+| URL                  | File                             | Content                                              |
+| -------------------- | -------------------------------- | ---------------------------------------------------- |
+| `/`                  | `app/page.tsx`                   | Introduction, every property, "Comment ça marche ?"  |
+| `/logement/[slug]`   | `app/logement/[slug]/page.tsx`   | Property details: carousel, equipments, host         |
+| `/favoris`           | `app/favoris/page.tsx`           | Properties added to the favorites                    |
+| `/a-propos`          | `app/a-propos/page.tsx`          | Presentation of Kasa                                 |
+| `/messagerie`, `/ajouter-un-logement` | `app/.../page.tsx` | Placeholders for sprint 2 features                  |
+| any other URL        | `app/not-found.tsx`              | 404 page                                             |
+
+`app/layout.tsx` wraps every page with the header, the footer and the favorites provider.
+
+### Data flow
+
+1. `lib/api.ts` is the only place that calls the Express API (`getProperties`, `getProperty`, `getPropertyBySlug`). Responses are cached on the server for one minute.
+2. Pages and `PropertyList` are **server components**: they call these functions on the server and send ready-made HTML, with no JavaScript for them.
+3. Only the interactive parts are **client components** (`"use client"`): `MobileMenu`, `Carousel`, `Collapse`, `FavoriteButton`, `FavoriteList` and `FavoritesProvider`.
+4. Favorites are shared with a React Context (`FavoritesProvider`, `useFavorites()`) and saved in `localStorage` under the key `kasa-favorites`.
+
+### Components
+
+| Component              | Type   | Role                                                        |
+| ---------------------- | ------ | ----------------------------------------------------------- |
+| `Header` / `Footer`    | server | Site header (desktop navigation) and footer                 |
+| `MobileMenu`           | client | Burger button and full-screen menu (`<dialog>`)             |
+| `PropertyList`         | server | Fetches every property and displays the grid                |
+| `PropertyGrid`         | shared | Responsive grid of `PropertyCard` (home and favorites)      |
+| `PropertyCard`         | shared | Photo, title, location, price; links to the property page   |
+| `PropertyListSkeleton` | server | Placeholder cards while loading                             |
+| `FavoriteButton`       | client | Heart button that adds/removes a favorite                   |
+| `FavoritesProvider`    | client | Context + localStorage for the favorites                    |
+| `FavoriteList`         | client | Keeps only the favorite properties                          |
+| `Carousel`             | client | Property photos with arrows, thumbnails and keyboard        |
+| `Collapse`             | client | Section that opens and closes ("Équipements", "Catégorie")  |
+| `HostCard`             | server | Host photo, name, rating and messaging links                |
+| `TagList`              | server | Grey labels (equipments, categories)                        |
+| `JsonLd`               | server | schema.org structured data for search engines               |
+| `ComingSoon`           | server | Content of the pages planned for sprint 2                   |
+
+"shared" components have no directive: they are rendered on the server on the home page, and in the browser when a client component (`FavoriteList`) uses them.
+
+## Code documentation
+
+Every function, component, prop and type is documented with **JSDoc** comments (description, `@param`, `@returns`, `@example`). Editors such as VS Code show them on hover.
+
+An HTML documentation site can be generated from these comments with [TypeDoc](https://typedoc.org/) (the JSDoc generator for TypeScript):
+
+```bash
+cd frontend
+npm run docs
+```
+
+Then open `frontend/docs/index.html` in a browser. The generated folder is not committed.
 
 ## Requirements
 
@@ -91,6 +148,7 @@ npm start
 | `npm run lint`  | Run ESLint                          |
 | `npm test`      | Run the unit tests (Vitest) in watch mode |
 | `npm test -- --run` | Run the unit tests once          |
+| `npm run docs`  | Generate the code documentation in `docs/` |
 
 ## Unit tests
 

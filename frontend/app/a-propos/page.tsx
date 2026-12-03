@@ -3,6 +3,7 @@ import Image from "next/image";
 import houseImage from "@/public/images/about-house.jpg";
 import chaletImage from "@/public/images/about-chalet.jpg";
 
+/** Title, description and canonical URL of the page (browser tab and search results). */
 export const metadata: Metadata = {
   title: "À propos",
   description:
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/a-propos" },
 };
 
+/** Items of the "Notre mission est simple" list. */
 const missions = [
   "Offrir une plateforme fiable et simple d’utilisation",
   "Proposer des hébergements variés et de qualité",

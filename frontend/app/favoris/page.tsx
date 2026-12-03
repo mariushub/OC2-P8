@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getProperties } from "@/lib/api";
 import FavoriteList from "@/components/FavoriteList";
 
+/** Title, description and canonical URL of the page (browser tab and search results). */
 export const metadata: Metadata = {
   title: "Vos favoris",
   description: "Retrouvez tous les logements Kasa que vous avez aimés.",

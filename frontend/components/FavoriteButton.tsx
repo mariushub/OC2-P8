@@ -2,7 +2,8 @@
 
 import { useFavorites } from "@/components/FavoritesProvider";
 
-type FavoriteButtonProps = {
+/** Props of {@link FavoriteButton}. */
+export type FavoriteButtonProps = {
   /** Id of the property to add to or remove from the favorites. */
   propertyId: string;
   /** Title of the property, read by screen readers. */
@@ -12,6 +13,10 @@ type FavoriteButtonProps = {
 /**
  * Heart button displayed on a property card. Grey when the property is not a favorite,
  * red when it is. Clicking it adds or removes the property from the favorites.
+ * Must be rendered inside `<FavoritesProvider>`.
+ *
+ * @example
+ * <FavoriteButton propertyId={property.id} propertyTitle={property.title} />
  */
 export default function FavoriteButton({ propertyId, propertyTitle }: FavoriteButtonProps) {
   const { isFavorite, toggleFavorite } = useFavorites();

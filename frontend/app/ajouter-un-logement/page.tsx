@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ComingSoon from "@/components/ComingSoon";
 
+/** Title and description of the page, shown in the browser tab and in search results. */
 export const metadata: Metadata = {
   title: "Ajouter un logement",
   description: "Proposez votre logement sur Kasa. Fonctionnalité bientôt disponible.",

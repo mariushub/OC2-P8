@@ -1,0 +1,22 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "Kasa - code documentation",
+  "entryPoints": [
+    "lib",
+    "components",
+    "app"
+  ],
+  "entryPointStrategy": "expand",
+  "exclude": [
+    "**/*.test.tsx"
+  ],
+  "out": "docs",
+  "readme": "../README.md",
+  "excludeExternals": true,
+  "sort": [
+    "source-order"
+  ],
+  "plugin": [
+    "typedoc-plugin-rename-defaults"
+  ]
+}

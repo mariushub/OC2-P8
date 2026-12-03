@@ -8,9 +8,10 @@ import { SITE_URL } from "@/lib/site";
 import { getSiteSchema } from "@/lib/structured-data";
 import "./globals.css";
 
-// Font of the mockup, self-hosted by Next.js at build time
+/** Font of the mockup (Inter), self-hosted by Next.js at build time. */
 const inter = Inter({ subsets: ["latin"] });
 
+/** Default metadata of every page: each page can override or complete it. */
 export const metadata: Metadata = {
   // Turns relative URLs (canonical, sharing images) into absolute ones
   metadataBase: new URL(SITE_URL),

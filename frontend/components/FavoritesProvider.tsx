@@ -5,7 +5,8 @@ import { createContext, useContext, useMemo, useSyncExternalStore } from "react"
 /** localStorage key where the ids of the favorite properties are saved. */
 export const FAVORITES_STORAGE_KEY = "kasa-favorites";
 
-type FavoritesContextValue = {
+/** What {@link useFavorites} returns. */
+export type FavoritesContextValue = {
   /** Ids of the favorite properties, in the order they were added. */
   favoriteIds: string[];
   /** `false` until the saved favorites have been read from localStorage. */
@@ -16,6 +17,7 @@ type FavoritesContextValue = {
   toggleFavorite: (propertyId: string) => void;
 };
 
+/** React Context holding the favorites; `null` outside of {@link FavoritesProvider}. */
 const FavoritesContext = createContext<FavoritesContextValue | null>(null);
 
 /** Functions to call when the favorites change, registered by React. */
@@ -104,7 +106,11 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
 
 /**
  * Gives access to the favorites from any client component.
+ * @returns The favorite ids and the functions to read and change them
  * @throws When used outside of `<FavoritesProvider>`
+ * @example
+ * const { isFavorite, toggleFavorite } = useFavorites();
+ * toggleFavorite("c67ab8a7");
  */
 export function useFavorites() {
   const context = useContext(FavoritesContext);

@@ -2,18 +2,16 @@
 
 import { useEffect } from "react";
 
-/**
- * Shown instead of the page when something fails (e.g. the API is down).
- * @param error - The thrown error, logged in the console
- * @param retry - Renders the page again
- */
-export default function Error({
-  error,
-  retry,
-}: {
+/** Props given by Next.js to the error page. */
+export type ErrorProps = {
+  /** The thrown error, logged in the console. */
   error: unknown;
+  /** Renders the page again (e.g. once the API is back). */
   retry: () => void;
-}) {
+};
+
+/** Shown instead of the page when something fails (e.g. the API is down). */
+export default function Error({ error, retry }: ErrorProps) {
   useEffect(() => {
     console.error(error);
   }, [error]);

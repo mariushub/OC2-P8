@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import Carousel from "@/components/Carousel";
 
+/** Local pictures, so next/image needs no remote configuration in the tests. */
 const pictures = ["/photo-1.jpg", "/photo-2.jpg", "/photo-3.jpg"];
 
 /** Returns the URL of the picture shown in the main frame of the carousel. */

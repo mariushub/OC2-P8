@@ -5,12 +5,22 @@ import { useFavorites } from "@/components/FavoritesProvider";
 import PropertyGrid from "@/components/PropertyGrid";
 import type { Property } from "@/lib/types";
 
+/** Props of {@link FavoriteList}. */
+export type FavoriteListProps = {
+  /** Every property, as returned by the API. */
+  properties: Property[];
+};
+
 /**
- * Keeps only the favorite properties and displays them as cards.
+ * Keeps only the favorite properties and displays them as cards,
+ * or a message when there is no favorite yet.
  * Client component: the favorites are only known in the browser (localStorage).
- * @param properties - Every property, as returned by the API
+ * Must be rendered inside `<FavoritesProvider>`.
+ *
+ * @example
+ * <FavoriteList properties={await getProperties()} />
  */
-export default function FavoriteList({ properties }: { properties: Property[] }) {
+export default function FavoriteList({ properties }: FavoriteListProps) {
   const { favoriteIds, isLoaded } = useFavorites();
 
   // Avoids flashing the "no favorites" message before localStorage has been read.

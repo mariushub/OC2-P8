@@ -10,7 +10,9 @@ import HostCard from "@/components/HostCard";
 import JsonLd from "@/components/JsonLd";
 import TagList from "@/components/TagList";
 
-type PropertyPageProps = {
+/** Props given by Next.js to the page and to `generateMetadata`. */
+export type PropertyPageProps = {
+  /** Dynamic segment of the URL: `/logement/[slug]`. */
   params: Promise<{ slug: string }>;
 };
 

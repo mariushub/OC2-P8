@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+/** Title of the 404 page, shown in the browser tab. */
 export const metadata: Metadata = {
   title: "Page introuvable",
 };

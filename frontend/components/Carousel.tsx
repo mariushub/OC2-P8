@@ -6,7 +6,8 @@ import Image from "next/image";
 /** Maximum number of thumbnails displayed next to the main picture. */
 const MAX_THUMBNAILS = 4;
 
-type CarouselProps = {
+/** Props of {@link Carousel}. */
+export type CarouselProps = {
   /** URLs of the pictures, in display order. */
   pictures: string[];
   /** Property title, used in the alternative texts. */

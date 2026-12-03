@@ -1,11 +1,19 @@
 import Link from "next/link";
 
+/** Props of {@link ComingSoon}. */
+export type ComingSoonProps = {
+  /** Title of the page, e.g. "Messagerie". */
+  title: string;
+};
+
 /**
  * Temporary content for a page whose feature is planned in the next sprint,
  * so the navigation links do not lead to a 404 page.
- * @param title - Title of the page
+ *
+ * @example
+ * <ComingSoon title="Messagerie" />
  */
-export default function ComingSoon({ title }: { title: string }) {
+export default function ComingSoon({ title }: ComingSoonProps) {
   return (
     <div className="flex flex-col items-center gap-6 py-10 text-center lg:py-[160px]">
       <h1 className="text-[32px] leading-[46px] font-bold text-main-red">{title}</h1>

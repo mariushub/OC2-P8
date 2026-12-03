@@ -2,7 +2,8 @@
 
 import { useId, useState } from "react";
 
-type CollapseProps = {
+/** Props of {@link Collapse}. */
+export type CollapseProps = {
   /** Clickable title of the section. */
   title: string;
   /** Content shown when the section is open. */
