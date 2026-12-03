@@ -4,6 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+/** Props of {@link MobileMenu}. */
+export type MobileMenuProps = {
+  /** Account entry ("Connexion" / "Déconnexion"), rendered on the server by the header. */
+  account: React.ReactNode;
+};
+
 /**
  * Burger button and full-screen navigation menu for mobile and tablet.
  *
@@ -11,7 +17,7 @@ import Link from "next/link";
  * keyboard focus inside it, makes the rest of the page inert and closes it with Escape.
  * Client component: it needs state (open / closed) and events.
  */
-export default function MobileMenu() {
+export default function MobileMenu({ account }: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openButtonRef = useRef<HTMLButtonElement>(null);
@@ -101,11 +107,13 @@ export default function MobileMenu() {
                 Messagerie
               </Link>
             </li>
-            <li>
+            <li className="border-b border-grey-light pb-7">
               <Link href="/favoris" onClick={closeMenu}>
                 Favoris
               </Link>
             </li>
+            {/* The click on the link or button inside closes the menu */}
+            <li onClick={closeMenu}>{account}</li>
           </ul>
         </nav>
 

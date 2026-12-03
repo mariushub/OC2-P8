@@ -57,4 +57,11 @@ html:has(dialog[open]) {
   .button-primary:hover {
     background-color: var(--color-dark-orange);
   }
+
+  /* "Disabled" state of the mockup, e.g. while a form is being sent */
+  .button-primary:disabled {
+    background-color: var(--color-grey-light);
+    color: var(--color-grey-dark);
+    cursor: wait;
+  }
 }

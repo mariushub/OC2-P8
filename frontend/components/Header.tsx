@@ -1,14 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
+import AccountLink from "@/components/AccountLink";
 import MobileMenu from "@/components/MobileMenu";
 
 /**
  * Site header: floating navigation card on desktop, logo and burger menu below 1024px.
  * Server component: only the mobile menu needs state, so it is the only client part.
+ * The account entry ("Connexion" / "Déconnexion") is not in the mockup: it was added
+ * on the left, with a smaller side padding (60px instead of 100px) to keep the logo centred.
  */
 export default function Header() {
   return (
-    <header className="bg-white lg:mx-auto lg:mt-10 lg:w-[782px] lg:rounded-[10px] lg:px-[100px] lg:py-2 lg:shadow-[0_4px_4px_rgba(182,182,182,0.05)]">
+    <header className="bg-white lg:mx-auto lg:mt-10 lg:w-[782px] lg:rounded-[10px] lg:px-[60px] lg:py-2 lg:shadow-[0_4px_4px_rgba(182,182,182,0.05)]">
       {/* Desktop (≥ 1024px) */}
       <nav
         aria-label="Navigation principale"
@@ -21,6 +24,7 @@ export default function Header() {
           <Link href="/a-propos" className="hover:font-bold hover:text-main-red">
             À propos
           </Link>
+          <AccountLink className="hover:font-bold hover:text-main-red" />
         </div>
 
         <Link href="/">
@@ -69,7 +73,7 @@ export default function Header() {
             loading="eager"
           />
         </Link>
-        <MobileMenu />
+        <MobileMenu account={<AccountLink />} />
       </div>
     </header>
   );
