@@ -188,14 +188,15 @@ The SQLite database is created inside the container when it starts and filled fr
 
 - Semantic landmarks (`header`, `nav`, `main`, `footer`), one `h1` per page and no skipped heading level.
 - "Aller au contenu" skip link, visible focus ring on every interactive element, logical tab order.
-- Mobile menu built on a native modal `<dialog>`: focus kept inside, Escape closes it, focus goes back to the burger button.
+- Mobile menu built on a native modal `<dialog>`: focus kept inside, Escape closes it, focus goes back to the burger button. Its content is only rendered while it is open, so the page has no hidden copy of the navigation links.
 - Carousel usable with the keyboard (buttons and ← → keys), current picture announced to screen readers (`aria-live`).
 - Toggle buttons expose their state (`aria-pressed` on the heart, `aria-expanded` on the collapses and the burger).
 - Login form: every field has a visible label and an `autocomplete` value; the error message is announced (`role="alert"`) and linked to the fields (`aria-invalid`, `aria-describedby`). Field borders use the dark grey of the palette, because the light grey of the mockup is not visible enough on white (WCAG asks for 3:1).
 - Decorative images have an empty `alt`; informative ones are described. Text in English is marked with `lang="en"`.
 - Animations are disabled when the system asks for reduced motion.
 - Colour contrast of the mockup palette meets AA (smallest ratio: 6.7:1, grey text on light grey labels).
-- Checked with Lighthouse (100 on every page), axe-core (WCAG 2.1 A/AA + best practices) and HTML_CodeSniffer (WCAG2AA, the engine behind AChecker-like tools): no error on desktop and mobile, including the open mobile menu, a closed collapse, the empty favorites page and the login form with its error message. No horizontal scroll at 320px wide.
+- Checked with Lighthouse (100 on every page), axe-core (WCAG 2.1 A/AA + best practices) and HTML_CodeSniffer (WCAG2AA, the engine behind AChecker-like tools): no error on desktop and mobile, including the open mobile menu, a closed collapse, the empty favorites page and the login form with its error message.
+- Checked with [WAVE](https://wave.webaim.org/) on the live site: 0 errors and 0 contrast errors on every page. The only alert left is a "redundant link" on the 404 page, whose "Accueil" button follows the header logo (both lead home, as in the mockup). No horizontal scroll at 320px wide.
 
 ## Scripts (front-end)
 

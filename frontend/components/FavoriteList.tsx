@@ -42,7 +42,7 @@ export default function FavoriteList({ properties }: FavoriteListProps) {
           Vous n’avez pas encore de favoris. Cliquez sur le cœur d’un logement
           pour le retrouver ici.
         </p>
-        <Link href="/" className="button-primary">
+        <Link href="/#logements" className="button-primary">
           Voir les logements
         </Link>
       </div>

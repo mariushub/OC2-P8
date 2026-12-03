@@ -20,7 +20,7 @@ export default function ComingSoon({ title }: ComingSoonProps) {
       <p className="text-sm">
         Cette fonctionnalité arrive bientôt sur Kasa. Merci de votre patience !
       </p>
-      <Link href="/" className="button-primary">
+      <Link href="/#logements" className="button-primary">
         Retour aux logements
       </Link>
     </div>

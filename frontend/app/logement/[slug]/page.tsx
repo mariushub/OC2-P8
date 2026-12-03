@@ -66,7 +66,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
       <JsonLd data={getPropertySchema(property)} />
 
       <Link
-        href="/"
+        href="/#logements"
         className="flex w-fit items-center rounded-[10px] bg-grey-light px-4 py-2 text-sm font-medium text-grey-dark hover:bg-white"
       >
         <Image src="/icons/back.svg" alt="" width={16} height={16} />

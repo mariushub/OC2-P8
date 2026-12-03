@@ -63,18 +63,7 @@ export default function Header() {
       </nav>
 
       {/* Mobile and tablet (< 1024px) */}
-      <div className="flex items-center justify-between p-4 lg:hidden">
-        <Link href="/">
-          <Image
-            src="/logo-picto.svg"
-            alt="Kasa - Accueil"
-            width={46}
-            height={53}
-            loading="eager"
-          />
-        </Link>
-        <MobileMenu account={<AccountLink />} />
-      </div>
+      <MobileMenu account={<AccountLink />} />
     </header>
   );
 }
