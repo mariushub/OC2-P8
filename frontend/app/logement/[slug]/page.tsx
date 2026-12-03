@@ -109,7 +109,11 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
         </article>
 
         <div className="lg:col-start-2 lg:row-start-1">
-          <HostCard host={property.host} rating={property.rating_avg} />
+          <HostCard
+            host={property.host}
+            rating={property.rating_avg}
+            propertySlug={property.slug}
+          />
         </div>
       </div>
     </div>

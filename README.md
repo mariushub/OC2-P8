@@ -69,6 +69,18 @@ npm start
 - Images go through `next/image` (AVIF/WebP, responsive sizes, lazy loading below the fold).
 - Lighthouse on the production build: 100 in all four categories on desktop; on mobile, 95–97 in Performance and 100 in Accessibility, Best Practices and SEO.
 
+## Accessibility (WCAG 2.1 AA)
+
+- Semantic landmarks (`header`, `nav`, `main`, `footer`), one `h1` per page and no skipped heading level.
+- "Aller au contenu" skip link, visible focus ring on every interactive element, logical tab order.
+- Mobile menu built on a native modal `<dialog>`: focus kept inside, Escape closes it, focus goes back to the burger button.
+- Carousel usable with the keyboard (buttons and ← → keys), current picture announced to screen readers (`aria-live`).
+- Toggle buttons expose their state (`aria-pressed` on the heart, `aria-expanded` on the collapses and the burger).
+- Decorative images have an empty `alt`; informative ones are described. Text in English is marked with `lang="en"`.
+- Animations are disabled when the system asks for reduced motion.
+- Colour contrast of the mockup palette meets AA (smallest ratio: 6.7:1, grey text on light grey labels).
+- Checked with Lighthouse (100 on every page), axe-core (WCAG 2.1 A/AA + best practices) and HTML_CodeSniffer (WCAG2AA, the engine behind AChecker-like tools): no error on desktop and mobile, including the open mobile menu, a closed collapse and the empty favorites page. No horizontal scroll at 320px wide.
+
 ## Scripts (front-end)
 
 | Command         | Description                         |

@@ -23,7 +23,8 @@ export default function PropertyCard({
         {property.cover && (
           <Image
             src={property.cover}
-            alt={property.title}
+            // Empty alt: the title is written right below, a screen reader would read it twice
+            alt=""
             fill
             sizes="(min-width: 1024px) 355px, (min-width: 640px) 50vw, 100vw"
             loading={isAboveTheFold ? "eager" : "lazy"}

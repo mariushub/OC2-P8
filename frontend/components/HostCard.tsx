@@ -7,13 +7,15 @@ type HostCardProps = {
   host: Host;
   /** Average rating of the property, out of 5. */
   rating: number;
+  /** Slug of the property, so the message can be about this property. */
+  propertySlug: string;
 };
 
 /**
  * "Votre hôte" card of the property page: host photo, name, rating
  * and links to the messaging page.
  */
-export default function HostCard({ host, rating }: HostCardProps) {
+export default function HostCard({ host, rating, propertySlug }: HostCardProps) {
   return (
     <section
       aria-labelledby="hote-titre"
@@ -26,13 +28,8 @@ export default function HostCard({ host, rating }: HostCardProps) {
       <div className="flex items-center gap-[18px] py-4">
         <div className="relative size-[81px] shrink-0 overflow-hidden rounded-[10px] bg-grey-light">
           {host.picture && (
-            <Image
-              src={host.picture}
-              alt={`Photo de ${host.name}`}
-              fill
-              sizes="81px"
-              className="object-cover"
-            />
+            // Empty alt: the host name is written right next to the photo
+            <Image src={host.picture} alt="" fill sizes="81px" className="object-cover" />
           )}
         </div>
         <p>{host.name}</p>
@@ -44,10 +41,11 @@ export default function HostCard({ host, rating }: HostCardProps) {
         </p>
       </div>
 
-      <Link href="/messagerie" className="button-primary">
+      {/* The messaging page will open the conversation with the host, or about this property */}
+      <Link href={`/messagerie?hote=${host.id}`} className="button-primary">
         Contacter l’hôte
       </Link>
-      <Link href="/messagerie" className="button-primary">
+      <Link href={`/messagerie?logement=${propertySlug}`} className="button-primary">
         Envoyer un message
       </Link>
     </section>

@@ -131,7 +131,7 @@ export default function Carousel({ pictures, title }: CarouselProps) {
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 147px, 25vw"
-                  className="object-cover transition-transform duration-300 hover:scale-105"
+                  className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-105"
                 />
               </button>
             </li>
