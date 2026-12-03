@@ -1,0 +1,52 @@
+# Kasa
+
+Front-end redesign of Kasa, a holiday rental platform between individuals, built with Next.js (App Router) and connected to the existing Express.js API.
+
+## Repository layout
+
+```
+backend/    Express.js + SQLite API provided by Kasa (documented with OpenAPI)
+frontend/   Next.js application
+  app/          routes, layouts and pages (App Router)
+  components/   reusable React components
+  lib/          helpers shared across the app (API calls, utilities)
+  public/       static files
+```
+
+## Requirements
+
+- Node.js 20 or later
+- npm
+
+## Getting started
+
+Start the API first, then the front-end, each in its own terminal.
+
+### Back-end (port 3000)
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+The API runs on http://localhost:3000 and its documentation is available at http://localhost:3000/docs.html.
+
+### Front-end (port 3001)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The application runs on http://localhost:3001.
+
+## Scripts (front-end)
+
+| Command         | Description                         |
+| --------------- | ----------------------------------- |
+| `npm run dev`   | Start the development server        |
+| `npm run build` | Build the application for production |
+| `npm start`     | Serve the production build          |
+| `npm run lint`  | Run ESLint                          |
