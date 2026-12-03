@@ -1,0 +1,12 @@
+import Image from "next/image";
+
+export default function Footer() {
+  return (
+    <footer className="flex items-center justify-between gap-4 border-t border-grey-light bg-white px-10 py-2">
+      <Image src="/logo-picto.svg" alt="Kasa" width={46} height={53} />
+      <p className="text-xs font-medium text-grey-dark">
+        © 2025 Kasa. All rights reserved
+      </p>
+    </footer>
+  );
+}

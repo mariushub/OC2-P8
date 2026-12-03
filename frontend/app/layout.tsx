@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import "./globals.css";
+
+// Font of the mockup, self-hosted by Next.js at build time
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Kasa",
+  description:
+    "Kasa, location d’appartements et de maisons entre particuliers partout en France.",
 };
 
 export default function RootLayout({
@@ -12,7 +20,26 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body className={`${inter.className} flex min-h-screen flex-col`}>
+        {/* Lets keyboard users jump over the navigation */}
+        <a
+          href="#contenu"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-[10px] focus:bg-white focus:px-4 focus:py-2"
+        >
+          Aller au contenu
+        </a>
+
+        <Header />
+
+        <main
+          id="contenu"
+          className="mx-auto w-full max-w-[1147px] flex-1 px-4 py-[51px] lg:py-10"
+        >
+          {children}
+        </main>
+
+        <Footer />
+      </body>
     </html>
   );
 }
