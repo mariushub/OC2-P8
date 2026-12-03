@@ -36,7 +36,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr">
+    // Some browser extensions add classes to <html> before React loads: this only
+    // ignores attribute differences on this element, not in its children
+    <html lang="fr" suppressHydrationWarning>
       <body className={`${inter.className} flex min-h-screen flex-col`}>
         {/* Lets keyboard users jump over the navigation */}
         <a

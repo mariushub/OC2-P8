@@ -181,6 +181,7 @@ The SQLite database is created inside the container when it starts and filled fr
 - Every page has a title, a description and a canonical URL.
 - Pages are prerendered at build time; only the account link of the header is rendered for each request (Partial Prerendering, see [Authentication](#authentication)).
 - Images go through `next/image` (AVIF/WebP, responsive sizes, lazy loading below the fold).
+- Browser and home-screen icons come from the Kasa logo: `app/favicon.ico` (16, 32 and 48 px), `app/icon.svg` and `app/apple-icon.png` (180 px); Next.js adds the `<link>` tags.
 - Lighthouse on the production build: 100 in all four categories on desktop; on mobile, 95–97 in Performance and 100 in Accessibility, Best Practices and SEO.
 
 ## Accessibility (WCAG 2.1 AA)
