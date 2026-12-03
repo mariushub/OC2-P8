@@ -1,0 +1,41 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Property } from "@/lib/types";
+
+export default function PropertyCard({ property }: { property: Property }) {
+  return (
+    <article className="relative flex h-full flex-col overflow-hidden rounded-[10px] bg-white">
+      <div className="relative aspect-[355/376] bg-grey-light">
+        {property.cover && (
+          <Image
+            src={property.cover}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 355px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+          />
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between gap-9 px-6 pt-4 pb-6">
+        <div className="flex flex-col gap-2">
+          <h3 className="text-lg leading-[26px] font-medium">
+            {/* The ::after pseudo-element stretches the link over the whole card */}
+            <Link
+              href={`/logement/${property.id}`}
+              className="after:absolute after:inset-0 after:rounded-[10px]"
+            >
+              {property.title}
+            </Link>
+          </h3>
+          <p className="text-sm text-grey-dark">{property.location}</p>
+        </div>
+
+        <p className="text-sm">
+          <span className="font-medium">{property.price_per_night}€</span>{" "}
+          <span className="text-grey-dark">par nuit</span>
+        </p>
+      </div>
+    </article>
+  );
+}

@@ -1,28 +1,86 @@
-import { getProperties } from "@/lib/api";
+import { Suspense } from "react";
+import Image from "next/image";
+import PropertyList from "@/components/PropertyList";
+import PropertyListSkeleton from "@/components/PropertyListSkeleton";
+import heroImage from "@/public/images/hero.jpg";
 
-// Temporary page: checks that the properties are received from the API
-export default async function Home() {
-  const properties = await getProperties();
-  console.log(`${properties.length} properties received from the API`);
+const steps = [
+  {
+    title: "Recherchez",
+    text: "Entrez votre destination, vos dates et laissez Kasa faire le reste",
+  },
+  {
+    title: "Réservez",
+    text: "Profitez d’une plateforme sécurisée et de profils d’hôtes vérifiés.",
+  },
+  {
+    title: "Vivez l’expérience",
+    text: "Installez-vous, profitez de votre séjour, et sentez-vous chez vous, partout.",
+  },
+];
 
+// Static parts are prerendered, only the property list waits for the API
+export default function Home() {
   return (
-    <>
-      <h1 className="text-2xl font-bold text-main-red">Kasa</h1>
-      <p className="mt-2">
-        {properties.length} logements récupérés depuis l’API
-      </p>
+    <div className="flex flex-col gap-[51px] lg:gap-10">
+      <section className="flex flex-col items-center gap-10 px-2 lg:px-0">
+        <div className="flex flex-col gap-2 text-center">
+          <h1 className="text-[32px] leading-[46px] font-bold text-main-red">
+            Chez vous, <br className="sm:hidden" />
+            partout et ailleurs
+          </h1>
+          <p className="text-sm">
+            Avec Kasa, vivez des séjours uniques dans des hébergements
+            chaleureux, sélectionnés avec soin par nos hôtes.
+          </p>
+        </div>
 
-      <ul className="mt-6 divide-y divide-grey-light">
-        {properties.map((property) => (
-          <li key={property.id} className="py-3">
-            <h2 className="font-semibold">{property.title}</h2>
-            <p className="text-sm text-grey-dark">
-              {property.location} · {property.price_per_night} € / nuit ·
-              Hôte : {property.host.name}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </>
+        {/* Largest image of the page: preloaded and blurred while loading */}
+        <Image
+          src={heroImage}
+          alt=""
+          preload
+          placeholder="blur"
+          sizes="(min-width: 1147px) 1115px, 100vw"
+          className="h-[458px] w-full rounded-[20px] object-cover"
+        />
+      </section>
+
+      <section aria-labelledby="logements-titre">
+        <h2 id="logements-titre" className="sr-only">
+          Nos logements
+        </h2>
+        <Suspense fallback={<PropertyListSkeleton />}>
+          <PropertyList />
+        </Suspense>
+      </section>
+
+      <section className="flex flex-col items-center gap-10 rounded-[10px] bg-white px-2 py-10 lg:px-10">
+        <div className="flex flex-col gap-4 text-center">
+          <h2 className="text-2xl leading-[34px] font-semibold">
+            Comment ça marche ?
+          </h2>
+          <p className="text-sm">
+            Que vous partiez pour un week-end improvisé, des vacances en famille
+            ou un voyage professionnel, <br />
+            Kasa vous aide à trouver un lieu qui vous ressemble.
+          </p>
+        </div>
+
+        <ul className="flex w-full flex-col gap-2 lg:w-auto lg:flex-row lg:gap-4">
+          {steps.map((step) => (
+            <li
+              key={step.title}
+              className="flex flex-col gap-[17px] rounded-[10px] border border-grey-light bg-dark-orange px-[22px] py-11 text-white lg:w-[270px]"
+            >
+              <h3 className="text-lg leading-[26px] font-medium">
+                {step.title}
+              </h3>
+              <p className="text-xs leading-[17px]">{step.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }
