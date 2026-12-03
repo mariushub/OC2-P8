@@ -42,6 +42,8 @@ npm run dev
 
 The application runs on http://localhost:3001.
 
+The front-end calls the API on http://localhost:3000 by default. To use another URL, copy `frontend/.env.example` to `frontend/.env.local` and change `NEXT_PUBLIC_API_URL`.
+
 ## Scripts (front-end)
 
 | Command         | Description                         |
