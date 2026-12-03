@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPropertyBySlug } from "@/lib/api";
+import { getProperties, getPropertyBySlug } from "@/lib/api";
+import { getPropertySchema } from "@/lib/structured-data";
 import Carousel from "@/components/Carousel";
 import Collapse from "@/components/Collapse";
 import HostCard from "@/components/HostCard";
+import JsonLd from "@/components/JsonLd";
 import TagList from "@/components/TagList";
 
 type PropertyPageProps = {
@@ -13,8 +15,17 @@ type PropertyPageProps = {
 };
 
 /**
- * Title, description and sharing image of the page, built from the property.
- * The fetch is memoized, so the page below does not call the API a second time.
+ * Prerenders every property page at build time (the API must be running during the build).
+ * A property added later is rendered on its first visit, then cached too.
+ */
+export async function generateStaticParams() {
+  const properties = await getProperties();
+  return properties.map((property) => ({ slug: property.slug }));
+}
+
+/**
+ * Title, description, canonical URL and sharing image of the page, built from the property.
+ * The API data is cached, so the page below does not call the API a second time.
  */
 export async function generateMetadata({ params }: PropertyPageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -27,8 +38,10 @@ export async function generateMetadata({ params }: PropertyPageProps): Promise<M
   return {
     title: property.title,
     description: property.description ?? undefined,
+    alternates: { canonical: `/logement/${slug}` },
     openGraph: {
       title: property.title,
+      url: `/logement/${slug}`,
       images: property.cover ? [property.cover] : [],
     },
   };
@@ -48,6 +61,8 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
 
   return (
     <div className="mx-auto flex max-w-[971px] flex-col gap-6 lg:pt-[62px]">
+      <JsonLd data={getPropertySchema(property)} />
+
       <Link
         href="/"
         className="flex w-fit items-center rounded-[10px] bg-grey-light px-4 py-2 text-sm font-medium text-grey-dark hover:bg-white"

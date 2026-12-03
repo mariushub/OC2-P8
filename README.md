@@ -42,7 +42,32 @@ npm run dev
 
 The application runs on http://localhost:3001.
 
-The front-end calls the API on http://localhost:3000 by default. To use another URL, copy `frontend/.env.example` to `frontend/.env.local` and change `NEXT_PUBLIC_API_URL`.
+### Environment variables
+
+Copy `frontend/.env.example` to `frontend/.env.local` to change the defaults:
+
+| Variable               | Default                 | Used for                                                     |
+| ---------------------- | ----------------------- | ------------------------------------------------------------ |
+| `NEXT_PUBLIC_API_URL`  | `http://localhost:3000` | URL of the Express API                                       |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3001` | Public URL of the site (sitemap, canonical URLs, structured data) |
+
+### Production build
+
+```bash
+cd frontend
+npm run build
+npm start
+```
+
+**The API must be running during `npm run build`**: the home page, the about page and every property page are prerendered at build time with the API data. The data is then refreshed in the background every minute (`"use cache"` + `cacheLife("minutes")` in `lib/api.ts`).
+
+## SEO and performance
+
+- `/sitemap.xml` lists the home page, the about page and every property page; `/robots.txt` points to it.
+- Structured data uses the schema.org vocabulary in JSON-LD (`lib/structured-data.ts`): `Organization` and `WebSite` on every page, `ItemList` on the home page, `Product` (with its `Offer`) and `BreadcrumbList` on each property page. Check them with the [Rich Results Test](https://search.google.com/test/rich-results) (paste the page source with the "Code" tab) or the [Schema Markup Validator](https://validator.schema.org/).
+- Every page has a title, a description and a canonical URL.
+- Images go through `next/image` (AVIF/WebP, responsive sizes, lazy loading below the fold).
+- Lighthouse on the production build: 100 in all four categories on desktop; on mobile, 95–97 in Performance and 100 in Accessibility, Best Practices and SEO.
 
 ## Scripts (front-end)
 

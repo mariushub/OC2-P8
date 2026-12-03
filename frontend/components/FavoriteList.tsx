@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useFavorites } from "@/components/FavoritesProvider";
 import PropertyGrid from "@/components/PropertyGrid";
-import PropertyListSkeleton from "@/components/PropertyListSkeleton";
 import type { Property } from "@/lib/types";
 
 /**
@@ -14,9 +13,14 @@ import type { Property } from "@/lib/types";
 export default function FavoriteList({ properties }: { properties: Property[] }) {
   const { favoriteIds, isLoaded } = useFavorites();
 
-  // Avoids flashing the "no favorites" message before localStorage has been read
+  // Avoids flashing the "no favorites" message before localStorage has been read.
+  // Nothing visible here: the page keeps the space, so the footer does not jump (CLS).
   if (!isLoaded) {
-    return <PropertyListSkeleton />;
+    return (
+      <p role="status" className="sr-only">
+        Chargement de vos favoris…
+      </p>
+    );
   }
 
   const favorites = properties.filter((property) => favoriteIds.includes(property.id));

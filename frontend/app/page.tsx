@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
 import PropertyList from "@/components/PropertyList";
@@ -19,9 +20,14 @@ const steps = [
   },
 ];
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 /**
  * Home page: introduction, hero picture, list of properties and "Comment ça marche ?".
- * Static parts are prerendered, only the property list waits for the API.
+ * Prerendered at build time, including the property list (cached API data).
+ * The Suspense fallback is only shown if the list has to be fetched at request time.
  */
 export default function Home() {
   return (

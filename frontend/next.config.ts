@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    // AVIF is lighter than WebP; browsers that do not support it get WebP
+    formats: ["image/avif", "image/webp"],
     // Property photos returned by the API are hosted on this S3 folder
     remotePatterns: [
       new URL(

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getProperties } from "@/lib/api";
 import FavoriteList from "@/components/FavoriteList";
-import PropertyListSkeleton from "@/components/PropertyListSkeleton";
 
 export const metadata: Metadata = {
   title: "Vos favoris",
   description: "Retrouvez tous les logements Kasa que vous avez aimés.",
+  alternates: { canonical: "/favoris" },
 };
 
 /**
@@ -33,11 +33,12 @@ export default function FavoritesPage() {
         </p>
       </div>
 
-      <section aria-labelledby="favoris-titre">
+      {/* Reserves the height of one row of cards, so the footer stays still while loading */}
+      <section aria-labelledby="favoris-titre" className="min-h-[552px]">
         <h2 id="favoris-titre" className="sr-only">
           Logements favoris
         </h2>
-        <Suspense fallback={<PropertyListSkeleton />}>
+        <Suspense fallback={null}>
           <Favorites />
         </Suspense>
       </section>

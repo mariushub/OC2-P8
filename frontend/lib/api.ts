@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { Property, PropertyDetail } from "@/lib/types";
 
 /** Base URL of the Express API, can be overridden in `.env.local`. */
@@ -6,10 +7,18 @@ export const API_URL =
 
 /**
  * Sends a GET request to the API and returns the parsed JSON body.
+ *
+ * The result is cached on the server ("use cache") and refreshed in the background
+ * every minute: pages can be prerendered at build time and visitors do not wait
+ * for the API. Only for public data, never for user-specific requests.
+ *
  * @param path - API path starting with a slash, e.g. `/api/properties`
- * @throws When the API answers with an error status
+ * @throws When the API answers with an error status (errors are not cached)
  */
 async function fetchApi<T>(path: string): Promise<T> {
+  "use cache";
+  cacheLife("minutes");
+
   const response = await fetch(`${API_URL}${path}`);
 
   if (!response.ok) {

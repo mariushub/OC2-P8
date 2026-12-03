@@ -3,12 +3,17 @@ import { Inter } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { FavoritesProvider } from "@/components/FavoritesProvider";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/site";
+import { getSiteSchema } from "@/lib/structured-data";
 import "./globals.css";
 
 // Font of the mockup, self-hosted by Next.js at build time
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  // Turns relative URLs (canonical, sharing images) into absolute ones
+  metadataBase: new URL(SITE_URL),
   // Pages set their own title, e.g. "Appartement cosy" becomes "Appartement cosy | Kasa"
   title: {
     default: "Kasa",
@@ -16,6 +21,11 @@ export const metadata: Metadata = {
   },
   description:
     "Kasa, location d’appartements et de maisons entre particuliers partout en France.",
+  openGraph: {
+    siteName: "Kasa",
+    locale: "fr_FR",
+    type: "website",
+  },
 };
 
 /** Layout shared by every page: header, main content and footer. */
@@ -46,6 +56,8 @@ export default function RootLayout({
         </main>
 
         <Footer />
+
+        <JsonLd data={getSiteSchema()} />
       </body>
     </html>
   );
