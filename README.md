@@ -30,7 +30,7 @@ frontend/   Next.js application
 
 ### Data flow
 
-1. `lib/api.ts` is the only place that calls the Express API (`getProperties`, `getProperty`, `getPropertyBySlug`). Responses are cached on the server for one minute.
+1. `lib/api.ts` is the only place that calls the Express API (`getProperties`, `getProperty`, `getPropertyBySlug`). Responses are cached on the server and refreshed every hour.
 2. Pages and `PropertyList` are **server components**: they call these functions on the server and send ready-made HTML, with no JavaScript for them.
 3. Only the interactive parts are **client components** (`"use client"`): `MobileMenu`, `Carousel`, `Collapse`, `FavoriteButton`, `FavoriteList` and `FavoritesProvider`.
 4. Favorites are shared with a React Context (`FavoritesProvider`, `useFavorites()`) and saved in `localStorage` under the key `kasa-favorites`.
@@ -106,7 +106,7 @@ Copy `frontend/.env.example` to `frontend/.env.local` to change the defaults:
 | Variable               | Default                 | Used for                                                     |
 | ---------------------- | ----------------------- | ------------------------------------------------------------ |
 | `NEXT_PUBLIC_API_URL`  | `http://localhost:3000` | URL of the Express API                                       |
-| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3001` | Public URL of the site (sitemap, canonical URLs, structured data) |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3001` | Public URL of the site (sitemap, canonical URLs, structured data). On Vercel, the production domain is used automatically when it is not set. |
 
 ### Production build
 
@@ -116,7 +116,27 @@ npm run build
 npm start
 ```
 
-**The API must be running during `npm run build`**: the home page, the about page and every property page are prerendered at build time with the API data. The data is then refreshed in the background every minute (`"use cache"` + `cacheLife("minutes")` in `lib/api.ts`).
+**The API must be running during `npm run build`**: the home page, the about page and every property page are prerendered at build time with the API data. The data is then refreshed in the background every hour (`"use cache"` + `cacheLife("hours")` in `lib/api.ts`), so visitors never wait for the API, even when the free online API server is asleep.
+
+## Deployment
+
+The API and the front-end are deployed separately, both from this GitHub repository. Every push to `main` redeploys them.
+
+### API on Render (free plan)
+
+`render.yaml` describes the service (a Render Blueprint):
+
+1. On [Render](https://dashboard.render.com), choose **New > Blueprint** and select this repository.
+2. Apply: Render creates the `kasa-api` web service from the `backend/` folder and generates `JWT_SECRET`.
+
+The free plan puts the service to sleep after 15 minutes without traffic; the first request then takes about 50 seconds. The SQLite database is recreated from `backend/data/properties.json` at each start.
+
+### Front-end on Vercel
+
+1. On [Vercel](https://vercel.com/new), import this repository.
+2. Set **Root Directory** to `frontend` (the framework is detected as Next.js).
+3. Add the environment variable `NEXT_PUBLIC_API_URL` with the URL of the Render service (e.g. `https://kasa-api.onrender.com`, without a trailing slash).
+4. Deploy. The API must be awake during the build: open its URL first if it has been asleep.
 
 ## SEO and performance
 

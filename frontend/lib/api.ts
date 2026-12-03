@@ -15,8 +15,9 @@ export const API_URL =
  * Sends a GET request to the API and returns the parsed JSON body.
  *
  * The result is cached on the server ("use cache") and refreshed in the background
- * every minute: pages can be prerendered at build time and visitors do not wait
- * for the API. Only for public data, never for user-specific requests.
+ * every hour: pages can be prerendered at build time and visitors never wait for the API,
+ * even when the free online API server is asleep (it can take ~50 s to wake up).
+ * Only for public data, never for user-specific requests.
  *
  * @typeParam T - Type of the JSON body
  * @param path - API path starting with a slash, e.g. `/api/properties`
@@ -25,7 +26,7 @@ export const API_URL =
  */
 async function fetchApi<T>(path: string): Promise<T> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("hours");
 
   const response = await fetch(`${API_URL}${path}`);
 
