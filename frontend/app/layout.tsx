@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { FavoritesProvider } from "@/components/FavoritesProvider";
 import "./globals.css";
 
 // Font of the mockup, self-hosted by Next.js at build time
@@ -40,7 +41,8 @@ export default function RootLayout({
           id="contenu"
           className="mx-auto w-full max-w-[1147px] flex-1 px-4 py-[51px] lg:py-10"
         >
-          {children}
+          {/* Shares the favorites with every page */}
+          <FavoritesProvider>{children}</FavoritesProvider>
         </main>
 
         <Footer />

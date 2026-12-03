@@ -1,9 +1,9 @@
 import { getProperties } from "@/lib/api";
-import PropertyCard from "@/components/PropertyCard";
+import PropertyGrid from "@/components/PropertyGrid";
 
 /**
- * Grid of every property card (1, 2 or 3 columns depending on the screen).
- * Async server component: the properties are fetched on the server, no JavaScript is sent for it.
+ * Every property of the API, displayed as a grid of cards.
+ * Async server component: the properties are fetched on the server.
  */
 export default async function PropertyList() {
   const properties = await getProperties();
@@ -12,13 +12,5 @@ export default async function PropertyList() {
     return <p className="text-center">Aucun logement disponible pour le moment.</p>;
   }
 
-  return (
-    <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {properties.map((property) => (
-        <li key={property.id}>
-          <PropertyCard property={property} />
-        </li>
-      ))}
-    </ul>
-  );
+  return <PropertyGrid properties={properties} />;
 }

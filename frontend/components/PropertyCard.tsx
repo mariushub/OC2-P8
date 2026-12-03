@@ -1,13 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import FavoriteButton from "@/components/FavoriteButton";
 import type { Property } from "@/lib/types";
 
 /**
- * Card of a property in a list: cover photo, title, location and price.
- * The whole card links to the property page.
- * @param property - Property to display
+ * Card of a property in a list: cover photo, favorite button, title, location and price.
+ * The whole card links to the property page. Server component: only the heart button
+ * is a client component.
  */
-export default function PropertyCard({ property }: { property: Property }) {
+export default function PropertyCard({
+  property,
+  isAboveTheFold = false,
+}: {
+  /** Property to display. */
+  property: Property;
+  /** Loads the photo immediately instead of lazily, for cards visible on arrival. */
+  isAboveTheFold?: boolean;
+}) {
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-[10px] bg-white">
       <div className="relative aspect-[355/376] bg-grey-light">
@@ -17,9 +26,11 @@ export default function PropertyCard({ property }: { property: Property }) {
             alt={property.title}
             fill
             sizes="(min-width: 1024px) 355px, (min-width: 640px) 50vw, 100vw"
+            loading={isAboveTheFold ? "eager" : "lazy"}
             className="object-cover"
           />
         )}
+        <FavoriteButton propertyId={property.id} propertyTitle={property.title} />
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-9 px-6 pt-4 pb-6">
