@@ -1,0 +1,7 @@
+node_modules
+# The database is created and seeded when the container starts
+data/*.sqlite3
+public/uploads/*
+!public/uploads/.gitkeep
+Dockerfile
+.dockerignore

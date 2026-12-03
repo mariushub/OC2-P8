@@ -116,27 +116,31 @@ npm run build
 npm start
 ```
 
-**The API must be running during `npm run build`**: the home page, the about page and every property page are prerendered at build time with the API data. The data is then refreshed in the background every hour (`"use cache"` + `cacheLife("hours")` in `lib/api.ts`), so visitors never wait for the API, even when the free online API server is asleep.
+**The API must be running during `npm run build`**: the home page, the about page and every property page are prerendered at build time with the API data. The data is then refreshed in the background every hour (`"use cache"` + `cacheLife("hours")` in `lib/api.ts`), so visitors never wait for the API.
 
 ## Deployment
 
-The API and the front-end are deployed separately, both from this GitHub repository. Every push to `main` redeploys them.
+The API and the front-end are deployed separately, both from this GitHub repository: the API on a VPS with [Coolify](https://coolify.io/), the front-end on Vercel. Deploy the API first, because the front-end build reads its data.
 
-### API on Render (free plan)
+### API on a VPS with Coolify
 
-`render.yaml` describes the service (a Render Blueprint):
+`backend/Dockerfile` builds the API image: Node.js 22, production dependencies only, run by the unprivileged `node` user, with a health check on `/api/properties`.
 
-1. On [Render](https://dashboard.render.com), choose **New > Blueprint** and select this repository.
-2. Apply: Render creates the `kasa-api` web service from the `backend/` folder and generates `JWT_SECRET`.
+1. In Coolify, add a new resource > **Public Repository** with the URL of this repository, branch `main`.
+2. Choose the **Dockerfile** build pack, Base Directory `/backend`, port `3000`.
+3. **Domains**: enter a domain or subdomain that points to the VPS, e.g. `https://api.example.com`. Coolify serves it over HTTPS with a Let's Encrypt certificate.
+4. **Environment Variables**: add `JWT_SECRET` with a long random value (e.g. the output of `openssl rand -hex 32`).
+5. Deploy, then check that `https://<api domain>/api/properties` returns the properties.
+6. Optional: enable automatic deployment (webhook or Coolify GitHub App) to redeploy the API on every push to `main`.
 
-The free plan puts the service to sleep after 15 minutes without traffic; the first request then takes about 50 seconds. The SQLite database is recreated from `backend/data/properties.json` at each start.
+The SQLite database is created inside the container when it starts and filled from `backend/data/properties.json`: the properties are always there, but accounts created through the API and uploaded pictures are lost at each redeploy. The front-end only reads public data, so it is not affected.
 
 ### Front-end on Vercel
 
 1. On [Vercel](https://vercel.com/new), import this repository.
 2. Set **Root Directory** to `frontend` (the framework is detected as Next.js).
-3. Add the environment variable `NEXT_PUBLIC_API_URL` with the URL of the Render service (e.g. `https://kasa-api.onrender.com`, without a trailing slash).
-4. Deploy. The API must be awake during the build: open its URL first if it has been asleep.
+3. Add the environment variable `NEXT_PUBLIC_API_URL` with the URL of the API (e.g. `https://api.example.com`, without a trailing slash).
+4. Deploy. Every push to `main` then redeploys the front-end.
 
 ## SEO and performance
 

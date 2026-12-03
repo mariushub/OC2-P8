@@ -15,8 +15,7 @@ export const API_URL =
  * Sends a GET request to the API and returns the parsed JSON body.
  *
  * The result is cached on the server ("use cache") and refreshed in the background
- * every hour: pages can be prerendered at build time and visitors never wait for the API,
- * even when the free online API server is asleep (it can take ~50 s to wake up).
+ * every hour: pages can be prerendered at build time and visitors never wait for the API.
  * Only for public data, never for user-specific requests.
  *
  * @typeParam T - Type of the JSON body
